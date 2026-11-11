@@ -6,6 +6,14 @@ This project attempts to adhere to [Semantic Versioning](https://semver.org/spec
 
 ## [Unreleased]
 
+## [0.3.0]
+
+### Fixed
+
+ - **Breaking:** Fix the `-g` option to generate strings instead of bytestrings, and change the interpretation of its value `N` to bytes from bits ([c43f44b](https://github.com/tmo1/fidovault/commit/c43f44b1893b0bb6f83b8b047f6a29638058a3b7))
+ - Ensure uniqueness of default key name ([4815477](https://github.com/tmo1/fidovault/commit/4815477bdffa1b4074046059a513564260896437))
+ - Abort adding key section if token decryption fails ([00bcf4b](https://github.com/tmo1/fidovault/commit/00bcf4be79889addad982cc94b80493597e079e2))
+ 
 ## [0.2.0] - 2026-05-28
 
 ### Changed
@@ -26,4 +34,5 @@ _Initial release_
 
 [0.1.0]: https://github.com/tmo1/fidovault/releases/tag/v0.1.0
 [0.2.0]: https://github.com/tmo1/fidovault/releases/tag/v0.2.0
-[Unreleased]: https://github.com/tmo1/fidovault/compare/v0.2.0...HEAD
+[0.3.0]: https://github.com/tmo1/fidovault/releases/tag/v0.3.0
+[Unreleased]: https://github.com/tmo1/fidovault/compare/v0.3.0...HEAD
