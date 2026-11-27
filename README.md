@@ -25,15 +25,15 @@ Any standard [USB](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/fido-cli
 
 FidoVault is written in Python 3, and has the following dependencies:
 
- * [`cryptography`](https://github.com/pyca/cryptography) (Debian package `python3-cryptography`) (for symmetric encryption and decryption of secrets)
- * [`[python-]fido2`](https://github.com/Yubico/python-fido2)>=2.0.0 (Debian package `python3-fido2`) (for accessing FIDO2 authenticators)
+ * [`cryptography`](https://github.com/pyca/cryptography) >= 44.0.0 (for symmetric encryption and decryption of secrets)
+ * [`[python-]fido2`](https://github.com/Yubico/python-fido2) >= 2.0.0 (for accessing FIDO2 authenticators)
  
 > [!NOTE]
 > FidoVault has been updated to work with version 2.0 of `[python-]fido2`, and the current code will not work with earlier versions.
 
 FidoVault should work on any platform on which Python 3 and the above dependencies can be installed, although running under Windows may require administrator privileges, since [Windows apparently requires](https://support.yubico.com/hc/en-us/articles/360016648939-Troubleshooting-Failed-connecting-to-the-YubiKey-Make-sure-the-application-has-the-required-permissions-in-YubiKey-Manager) [administrator privileges](https://docs.yubico.com/yesdk/yubikey-api/Yubico.YubiKey.YubiKeyDevice.FindByTransport.html) [for certain FIDO APIs](https://github.com/keepassxreboot/keepassxc/issues/11400).
 
-At least on Linux, if FidoVault's dependencies are installed and available (e.g., on Debian via `apt install python3-fido2`, which will pull in `python3-cryptography` as well), then the script can be run directly without installation as `path/to/fidovault.py`. It can also be installed [from PyPI](https://test.pypi.org/project/fidovault/) via pip / pipx, in which case it can be run simply as `fidovault`.
+At least on Linux, if FidoVault's dependencies are installed and available (e.g., on Debian forky or later [the versions in trixie and earlier are too old and will not work] via `apt install python3-fido2`, which will pull in `python3-cryptography` as well), then the script can be run directly without installation as `path/to/fidovault.py`. It can also be installed [from PyPI](https://test.pypi.org/project/fidovault/) via pip / pipx, in which case it can be run simply as `fidovault`.
 
 ## Usage
 

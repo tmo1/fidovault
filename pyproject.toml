@@ -9,7 +9,7 @@ readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["COPYING"]
 dynamic = ["version", "description"]
-dependencies = ["cryptography", "fido2 >=2.0.0"]
+dependencies = ["cryptography >= 44.0.0", "fido2 >= 2.0.0"]
 
 [project.urls]
 homepage = "https://github.com/tmo1/fidovault/"
@@ -20,4 +20,3 @@ funding = "https://ko-fi.com/thomasmore"
 
 [project.scripts]
 fidovault = "fidovault:main"
-
