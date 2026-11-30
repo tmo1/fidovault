@@ -217,6 +217,7 @@ def derive_key(secret, salt, kdf_parameters):
         for kdf_parameter in kdf_parameters:
             k, v = kdf_parameter.split("=")
             kdf_parameters_dict[k] = int(v)
+        print_tty(f"Deriving encryption key (using {kdf_algorithm}) ...")
         kdf = Argon2id(salt=salt if salt is not None else os.urandom(16), length=32,
                        iterations=kdf_parameters_dict['t'],
                        lanes=kdf_parameters_dict['p'], memory_cost=kdf_parameters_dict['m'])
