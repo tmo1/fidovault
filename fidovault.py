@@ -86,7 +86,7 @@ class CliInteraction(UserInteraction):
 
     def request_pin(self, permissions, rd_id):
         if not self._pin:
-            self._pin = getpass("Enter PIN: ")
+            self._pin = getpass_wrapper("Enter PIN: ")
         return self._pin
 
     def request_uv(self, permissions, rd_id):
@@ -110,11 +110,16 @@ def input_boolean(prompt, default):
         print_tty("Please enter 'y' or 'n'")
 
 
+def getpass_wrapper(prompt):
+    """Call getpass if stdin is a tty (interactive), otherwise read from stdin (non-interactive)"""
+    return getpass(prompt) if sys.stdin.isatty() else sys.stdin.readline().strip()
+
+
 def get_password(confirm):
-    """Get a password from the user"""
+    """Get a password from the user and encode it"""
     while True:
-        password = getpass("Enter password: ")
-        if not confirm or password == getpass("Confirm password: "):
+        password = getpass_wrapper("Enter password: ")
+        if not confirm or password == getpass_wrapper("Confirm password: "):
             return password.encode()
         print_tty("Passwords do not match - please try again")
 
